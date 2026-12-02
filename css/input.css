@@ -1,0 +1,354 @@
+@import "tailwindcss";
+
+@theme {
+    --font-sans: "Be Vietnam Pro", sans-serif;
+
+    --color-orange-50: #FF9500;
+    --color-orange-70: #FFBF66;
+    --color-orange-75: #FFCA80;
+    --color-orange-80: #FFD499;
+    --color-orange-90: #FFEACC;
+    --color-orange-95: #FFF4E5;
+    --color-orange-97: #FFF9F0;
+    --color-orange-99: #FFFCFA;
+
+    --color-white-90: #E4E4E7;
+    --color-white-95: #F1F1F3;
+    --color-white-97: #F7F7F8;
+    --color-white-99: #FCFCFD;
+
+    --color-grey-10: #191919;
+    --color-grey-15: #262626;
+    --color-grey-20: #333333;
+    --color-grey-30: #4C4C4D;
+    --color-grey-35: #59595A;
+    --color-grey-40: #656567;
+    --color-grey-60: #98989A;
+    --color-grey-70: #B3B3B3;
+}
+
+body {
+    font-family: "Be Vietnam Pro", sans-serif;
+    background-color: #F7F7F8;
+    color: #262626;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+/* ================= PRICING TOGGLE ================= */
+/* Monthly được chọn */
+#pricing-monthly:checked ~ .pricing-heading
+label[for="pricing-monthly"] {
+    background-color: var(--color-orange-50);
+    color: white;
+}
+
+/* Yearly được chọn */
+#pricing-yearly:checked ~ .pricing-heading
+label[for="pricing-yearly"] {
+    background-color: var(--color-orange-50);
+    color: white;
+}
+
+/* Hiển thị viền khi điều hướng bằng bàn phím */
+#pricing-monthly:focus-visible ~ .pricing-heading
+label[for="pricing-monthly"],
+#pricing-yearly:focus-visible ~ .pricing-heading
+label[for="pricing-yearly"] {
+    outline: 2px solid #262626;
+    outline-offset: 2px;
+}
+
+/* ================= PRICING COMPONENTS ================= */
+.pricing-card {
+    @apply flex flex-col bg-white-99
+           border border-white-95 rounded-xl
+           px-7.5 pt-12.5 pb-7.5;
+}
+
+.feature-item {
+    @apply flex items-center gap-3
+           border border-white-95
+           rounded-lg p-3.5 text-grey-30;
+}
+
+.feature-check {
+    @apply flex items-center justify-center
+           w-8 h-8 shrink-0
+           bg-orange-95 rounded-md;
+}
+
+.feature-check img {
+    @apply w-5 h-5 object-contain;
+}
+
+.feature-close {
+    @apply w-8 h-8 object-contain shrink-0;
+}
+
+/* ================= PRICING PRICE SWITCH ================= */
+/* Mặc định ẩn giá theo năm */
+.pricing-container .yearly-price {
+    display: none;
+}
+
+/* Khi chọn Yearly, ẩn giá theo tháng */
+#pricing-yearly:checked ~ .pricing-container .monthly-price {
+    display: none;
+}
+
+/* Khi chọn Yearly, hiển thị giá theo năm */
+#pricing-yearly:checked ~ .pricing-container .yearly-price {
+    display: block;
+}
+
+/* ================= FAQ COMPONENTS ================= */
+.faq-item {
+    @apply bg-white border border-white-95
+           rounded-xl px-12.5 py-7.5;
+}
+
+.faq-question {
+    @apply flex items-center justify-between
+           gap-5 text-xl font-medium cursor-pointer;
+}
+
+/* Ẩn dấu tam giác mặc định của summary */
+.faq-question {
+    list-style: none;
+}
+
+.faq-question::-webkit-details-marker {
+    display: none;
+}
+
+/* Khung chứa icon */
+.faq-icon {
+    @apply flex items-center justify-center
+           shrink-0 w-13 h-13
+           bg-orange-95 rounded-lg;
+}
+
+/* Kích thước ảnh icon */
+.faq-icon img {
+    @apply w-6 h-6 object-contain;
+}
+
+/* Nội dung câu trả lời */
+.faq-answer {
+    @apply border-t border-white-95
+           mt-5 pt-7.5 text-lg text-grey-30;
+}
+
+/* Mặc định ẩn icon Close */
+.faq-icon-close {
+    display: none;
+}
+
+/* Khi câu hỏi được mở */
+.faq-item[open] {
+    @apply py-12.5;
+}
+
+/* Ẩn icon Plus khi mở */
+.faq-item[open] .faq-icon-plus {
+    display: none;
+}
+
+/* Hiển thị icon Close khi mở */
+.faq-item[open] .faq-icon-close {
+    display: block;
+}
+
+/* ================= COURSES PAGE ================= */
+
+.course-list-card {
+    @apply bg-white border border-white-95
+           rounded-xl p-12.5;
+}
+
+.course-list-heading {
+    @apply flex justify-between items-center gap-10;
+}
+
+.course-list-title {
+    @apply font-semibold text-2xl;
+}
+
+.course-list-description {
+    @apply mt-2.5 text-grey-35 text-lg;
+}
+
+.course-view-btn {
+    @apply shrink-0 bg-white-99 border border-white-95
+           rounded-lg px-6 py-4.5 font-medium
+           hover:bg-white-95;
+}
+
+/* Course Gallery */
+
+.course-gallery {
+    @apply gap-5 grid grid-cols-3 mt-7.5;
+}
+
+.course-gallery img {
+    @apply w-full aspect-[9/8] object-cover rounded-lg;
+}
+
+/* Course Information */
+
+.course-list-info {
+    @apply flex flex-wrap items-center justify-between
+           gap-3 mt-7.5;
+}
+
+.course-tag {
+    @apply border border-white-95 rounded-lg
+           px-4 py-2.5 text-grey-30;
+}
+
+/* Curriculum */
+
+.course-curriculum {
+    @apply mt-12.5 border border-white-95 rounded-xl;
+}
+
+.curriculum-title {
+    @apply border-b border-white-95
+           px-7.5 py-6 text-xl font-semibold;
+}
+
+.curriculum-list {
+    @apply grid grid-cols-5 py-7.5;
+}
+
+.curriculum-item {
+    @apply px-7.5 border-white-95 border-r;
+}
+
+.curriculum-item:last-child {
+    @apply border-r-0;
+}
+
+.curriculum-item h4 {
+    @apply font-bold text-5xl;
+}
+
+.curriculum-item p {
+    @apply mt-3.5 font-medium;
+}
+
+/* ================= COURSE DETAIL PAGE ================= */
+
+/* Chapter Card */
+.chapter-card {
+    @apply flex flex-col bg-white
+           rounded-xl p-12.5;
+}
+
+/* Chapter Number */
+.chapter-number {
+    @apply font-bold text-7xl text-right;
+}
+
+/* Chapter Title */
+.chapter-title {
+    @apply mt-12.5 font-semibold text-2xl;
+}
+
+/* Lesson List */
+.lesson-list {
+    @apply flex flex-col gap-5 mt-12.5;
+}
+
+/* Lesson Item */
+.lesson-item {
+    @apply flex items-center justify-between
+           gap-4 border border-white-95
+           rounded-lg px-7.5 py-6
+           transition-colors duration-200;
+}
+
+/* Lesson Name */
+.lesson-title {
+    @apply font-medium text-xl;
+}
+
+/* Lesson Number */
+.lesson-number {
+    @apply mt-1.5 text-grey-35 text-lg;
+}
+
+/* Lesson Duration */
+.lesson-duration {
+    @apply flex items-center gap-1 shrink-0
+           bg-white-97 rounded-md
+           px-2.5 py-2.5 text-grey-35;
+}
+
+/* Clock Icon */
+.lesson-duration img {
+    @apply w-6 h-6 object-contain;
+}
+
+/* Hover Effect */
+.lesson-item:hover {
+    @apply border-orange-70;
+}
+
+.lesson-item:hover .lesson-duration {
+    @apply bg-orange-90;
+}
+
+/* ================= ABOUT US PAGE ================= */
+
+.about-card {
+    @apply bg-white p-12.5 rounded-xl;
+}
+
+.about-card-icon {
+    @apply w-16.5 h-16.5 object-contain;
+}
+
+.about-card-title {
+    @apply mt-7.5 font-medium text-2xl;
+}
+
+.about-card-description {
+    @apply mt-3.5 text-grey-35 text-lg;
+}
+
+.about-section-title {
+    @apply font-medium text-5xl;
+}
+
+.about-section-description {
+    @apply mt-1.5 text-grey-35 text-lg;
+}
+
+.about-card-grid {
+    @apply gap-7.5 grid grid-cols-2 mt-20;
+}
+
+/* Custom Checkbox */
+.auth-checkbox {
+    @apply appearance-none relative shrink-0
+           w-7.5 h-7.5 bg-white-95
+           border border-white-90
+           rounded-md cursor-pointer
+           checked:bg-orange-50
+           checked:border-orange-50
+           focus-visible:outline-2
+           focus-visible:outline-orange-50;
+}
+
+/* Check Icon */
+.auth-checkbox:checked::after {
+    content: "✓";
+
+    @apply absolute top-1/2 left-1/2
+           -translate-x-1/2 -translate-y-1/2
+           text-white text-xl font-medium;
+}
